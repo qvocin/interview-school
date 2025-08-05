@@ -10,9 +10,19 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_08_05_062413) do
+ActiveRecord::Schema[7.2].define(version: 2025_08_05_082103) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
+
+  create_table "calendar_attachments", force: :cascade do |t|
+    t.bigint "student_id", null: false
+    t.string "file_path"
+    t.string "content_type"
+    t.string "attachment_uuid"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["student_id"], name: "index_calendar_attachments_on_student_id"
+  end
 
   create_table "classrooms", force: :cascade do |t|
     t.string "name", null: false
@@ -66,6 +76,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_08_05_062413) do
     t.datetime "updated_at", null: false
   end
 
+  add_foreign_key "calendar_attachments", "students"
   add_foreign_key "sections", "classrooms"
   add_foreign_key "sections", "subjects"
   add_foreign_key "sections", "teachers"

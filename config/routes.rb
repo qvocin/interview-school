@@ -11,4 +11,18 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+
+  namespace :api do
+    namespace :v1 do
+      resources :sections, only: [ :index, :show ]
+      resources :students, only: [] do
+        resources :student_calendars, only: [ :index, :create, :destroy ] do
+          collection do
+            post :generate_calendar
+            get :download_calendar
+          end
+        end
+      end
+    end
+  end
 end
