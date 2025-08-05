@@ -29,9 +29,9 @@ gem "bootsnap", require: false
 # Use Rack CORS for handling Cross-Origin Resource Sharing (CORS), making cross-origin Ajax possible
 # gem "rack-cors"
 
-gem 'faker'
-gem 'prawn'
-gem 'prawn-table', '~> 0.2.2'
+gem "faker"
+gem "prawn"
+gem "prawn-table", "~> 0.2.2"
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
@@ -42,13 +42,11 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
-  gem 'annotate', '~> 3.2'
-  gem 'factory_bot_rails', require: false
-  gem 'pry'
-  gem 'rspec-rails', require: false
-  gem 'shoulda-matchers', '~> 5.3', require: false
-  gem 'rubocop', require: false
-  gem 'rubocop-rails', require: false
+  gem "annotate", "~> 3.2"
+  gem "factory_bot_rails", require: false
+  gem "pry"
+  gem "rspec-rails", require: false
+  gem "shoulda-matchers", "~> 5.3", require: false
+  gem "rubocop", require: false
+  gem "rubocop-rails", require: false
 end
-
-
