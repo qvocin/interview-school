@@ -1,0 +1,59 @@
+version: '3.7'
+services:
+  db:
+    image: 'postgres:16.0'
+    volumes:
+      - ./tmp/db:/var/lib/postgresql/data
+    environment:
+      POSTGRES_PASSWORD: password
+    ports:
+      - '54321:5432'
+
+  redis:
+    image: redis:7
+    ports:
+      - '6379:6379'
+
+  web:
+    build:
+      dockerfile: Dockerfile.dev
+    command: bash -c "rm -f tmp/pids/server.pid && bundle exec rails db:migrate && bundle exec rails db:seed && bundle exec rails s -p 3000 -b '0.0.0.0'"
+    ports:
+      - '3000:3000'
+    working_dir: /app
+    volumes:
+      - .:/app
+      - shared_tmp:/app/tmp
+    depends_on:
+      - db
+      - redis
+    environment:
+      - DATABASE_HOST=db
+      - DATABASE_USERNAME=postgres
+      - DATABASE_PASSWORD=password
+      - REDIS_URL=redis://redis:6379/0
+    tty: true
+    stdin_open: true
+
+  sidekiq:
+    build:
+      dockerfile: Dockerfile.dev
+    command: bundle exec sidekiq
+    working_dir: /app
+    volumes:
+      - .:/app
+      - shared_tmp:/app/tmp
+    depends_on:
+      - db
+      - redis
+    environment:
+      - DATABASE_HOST=db
+      - DATABASE_USERNAME=postgres
+      - DATABASE_PASSWORD=password
+      - REDIS_URL=redis://redis:6379/0
+    tty: true
+    stdin_open: true
+
+volumes:
+  postgres:
+  shared_tmp:
